@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GDG GU Event</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Inter', sans-serif;
+        background: #ffffff;
+        color: #000;
+        overflow-x: hidden;
+    }
+
+    /* Sparkle effect */
+    body::before {
+        content: "";
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(white 1px, transparent 1px);
+        background-size: 3px 3px;
+        opacity: 0.25;
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    /* Hero Gradient */
+    .hero {
+        padding: 80px 20px;
+        text-align: center;
+        background: linear-gradient(135deg, #610000, #770000, #8f0000, #a80000, #c21000);
+        color: white;
+    }
+    .hero h1 {
+        font-size: 3rem;
+        margin: 0;
+    }
+    .hero p {
+        opacity: 0.9;
+        margin-top: 10px;
+        font-size: 1.1rem;
+    }
+
+    /* Countdown */
+    #countdown {
+        font-size: 2rem;
+        font-weight: bold;
+        margin-top: 20px;
+    }
+
+    /* Section wrapper */
+    section {
+        padding: 60px 20px;
+        max-width: 1100px;
+        margin: auto;
+    }
+
+    /* Highlights */
+    .cards {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .card {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        width: 300px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .card h3 {
+        margin-bottom: 10px;
+        color: #8f0000;
+    }
+
+    /* Registration */
+    form {
+        background: white;
+        padding: 30px;
+        border-radius: 14px;
+        max-width: 500px;
+        margin: auto;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    input, select, button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 10px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        font-size: 1rem;
+    }
+
+    button {
+        background: linear-gradient(90deg, #770000, #c21000);
+        color: white;
+        cursor: pointer;
+        border: none;
+        font-weight: bold;
+        transition: 0.2s;
+    }
+    button:hover {
+        opacity: 0.9;
+    }
+
+    /* Timeline */
+    .timeline {
+        border-left: 3px solid #8f0000;
+        padding-left: 20px;
+        margin-top: 20px;
+    }
+    .timeline-item {
+        margin-bottom: 25px;
+        position: relative;
+    }
+    .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: -10px;
+        top: 5px;
+        width: 15px;
+        height: 15px;
+        background: #c21000;
+        border-radius: 50%;
+    }
+    .timeline-item h4 {
+        margin: 0;
+        color: #610000;
+    }
+
+    /* Footer */
+    footer {
+        padding: 20px;
+        text-align: center;
+        background: #000;
+        color: #fff;
+        margin-top: 40px;
+    }
+
+    .social a {
+        color: white;
+        margin: 0 10px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* Popup */
+    #successPopup {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0,0,0,0.6);
+        display: none;
+        justify-content: center;
+        align-items: center;
+    }
+    #successPopup div {
+        background: white;
+        padding: 30px;
+        border-radius: 14px;
+        width: 300px;
+        text-align: center;
+    }
+
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>GDG Galgotias University</h1>
+    <p>Unleashing innovation. Empowering developers. Be part of the next wave.</p>
+    <div id="countdown"></div>
+</div>
+
+<!-- HIGHLIGHTS -->
+<section>
+    <h2>Event Highlights</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>Keynote: Future of AI</h3>
+            <p>Explore groundbreaking shifts shaping the next decade of artificial intelligence.</p>
+        </div>
+        <div class="card">
+            <h3>Hands-on Flutter Workshop</h3>
+            <p>Build your first cross-platform app in under 60 minutes.</p>
+        </div>
+        <div class="card">
+            <h3>Cloud & DevOps Roundtable</h3>
+            <p>A discussion with experts shaping the cloud-native world.</p>
+        </div>
+    </div>
+</section>
+
+<!-- REGISTRATION -->
+<section>
+    <h2>Register Now</h2>
+    <form id="regForm">
+        <input type="text" placeholder="Name" required>
+        <input type="email" placeholder="Email" required>
+        <input type="text" placeholder="College / Organization" required>
+        <select required>
+            <option value="">Interest Area</option>
+            <option>AI/ML</option>
+            <option>Cloud</option>
+            <option>Android</option>
+            <option>Flutter</option>
+        </select>
+        <button type="submit">Register</button>
+    </form>
+</section>
+
+<!-- SCHEDULE TIMELINE -->
+<section>
+    <h2>Event Schedule</h2>
+    <div class="timeline">
+        <div class="timeline-item">
+            <h4>10:00 AM – Opening Ceremony</h4>
+            <p>Welcome address and kickoff.</p>
+        </div>
+        <div class="timeline-item">
+            <h4>11:30 AM – Keynote Session</h4>
+            <p>Future of AI and technology.</p>
+        </div>
+        <div class="timeline-item">
+            <h4>1:00 PM – Hands-on Workshop</h4>
+            <p>Flutter development with live mentors.</p>
+        </div>
+        <div class="timeline-item">
+            <h4>3:00 PM – Networking & Snacks</h4>
+            <p>Meet like-minded developers.</p>
+        </div>
+    </div>
+</section>
+
+<!-- LOCATION -->
+<section>
+    <h2>Location</h2>
+    <iframe 
+        src="https://maps.google.com/maps?q=Galgotias%20University&t=&z=13&ie=UTF8&iwloc=&output=embed" 
+        width="100%" height="300" style="border-radius:12px; border:none;">
+    </iframe>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>Follow GDG Galgotias</p>
+    <div class="social">
+        <a href="https://www.instagram.com/galgotias_university/">Instagram</a>
+        <a href="https://www.linkedin.com/school/galgotiasuniversity/posts/?feedView=all">LinkedIn</a>
+        <a href="https://x.com/galgotiasgu">Twitter</a>
+    </div>
+</footer>
+
+<!-- POPUP -->
+<div id="successPopup">
+    <div>
+        <h3>Registration Successful 🎉</h3>
+        <p>We'll see you at the event!</p>
+        <button onclick="closePopup()">Close</button>
+    </div>
+</div>
+
+<!-- JS -->
+<script>
+    // Countdown Timer
+    const eventDate = new Date("2025-02-10T10:00:00").getTime();
+
+    setInterval(() => {
+        let now = new Date().getTime();
+        let diff = eventDate - now;
+
+        if (diff < 0) {
+            document.getElementById("countdown").innerHTML = "Event Started!";
+            return;
+        }
+
+        let days = Math.floor(diff / (1000*60*60*24));
+        let hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+        let minutes = Math.floor((diff % (1000*60*60)) / (1000*60));
+        let seconds = Math.floor((diff % (1000*60)) / 1000);
+
+        document.getElementById("countdown").innerHTML =
+            `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }, 1000);
+
+    // Success popup
+    const form = document.getElementById("regForm");
+    const popup = document.getElementById("successPopup");
+
+    form.addEventListener("submit", e => {
+        e.preventDefault();
+        popup.style.display = "flex";
+        form.reset();
+    });
+
+    function closePopup() {
+        popup.style.display = "none";
+    }
+</script>
+
+</body>
+</html>
